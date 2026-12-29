@@ -1,0 +1,68 @@
+/* Scoped to the prayer component. Colours follow the day in Emmaus. */
+#lectio-fcf-widget {
+  --lf-ink:var(--ink,#271f19);
+  --lf-accent:var(--accent,#173f31);
+  --lf-button:var(--button,#173f31);
+  --lf-paper:var(--paper,#fffbef);
+  --lf-edge:var(--edge,#b99756);
+  --lf-gold:var(--gold,#916321);
+  color:var(--lf-ink);
+  font:1.04rem/1.46 var(--f,Georgia,serif);
+  border:1px solid var(--lf-edge);
+  border-radius:.35rem;
+  margin:1rem 0;
+  background:linear-gradient(110deg,#ba8d3212,transparent 50%,#ba8d320c);
+  scroll-margin-top:.75rem;
+  overflow-wrap:anywhere;
+}
+#lectio-fcf-widget * {box-sizing:border-box}
+#lectio-fcf-widget [hidden]{display:none!important}
+#lectio-fcf-widget :is(h3,p,ol){margin:0;padding:0}
+#lectio-fcf-widget :is(button,input,textarea){font:inherit;max-width:100%;color:inherit}
+#lectio-fcf-widget :is(button,summary){touch-action:manipulation;cursor:pointer}
+#lectio-fcf-widget button{background:transparent;color:var(--lf-accent);border:0;display:inline-flex;justify-content:center;align-items:center;gap:.34em;min-height:44px;line-height:1.2;padding:.5rem .7rem;font-size:1rem;font-weight:600}
+#lectio-fcf-widget :is(input,textarea,summary,button):focus-visible{outline:2px solid var(--lf-accent);outline-offset:2px}
+#lectio-fcf-widget summary{list-style:none;display:flex;align-items:center;gap:.8rem;padding:.77rem .88rem;color:var(--lf-accent);font-weight:bold;font-size:1.2rem;line-height:1.22}
+#lectio-fcf-widget summary::-webkit-details-marker{display:none}
+#lectio-fcf-widget summary span{flex:1}
+#lectio-fcf-widget svg{width:1rem;height:1rem;flex:none}
+#lectio-fcf-widget .lf-mark{width:1.65rem;height:1.65rem}
+#lectio-fcf-widget[open] .lf-down{transform:rotate(180deg)}
+#lectio-fcf-widget[open]>summary{border-bottom:1px solid var(--lf-edge)}
+#lectio-fcf-widget .lf-body{padding:1rem clamp(.68rem,3.65vw,1.55rem) .74rem;text-align:center}
+#lectio-fcf-widget .lf-track {list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,1fr);isolation:isolate;margin-inline:-.38rem}
+#lectio-fcf-widget .lf-track:before{content:"";position:absolute;left:12.5%;right:12.5%;top:1rem;height:1px;background:var(--lf-edge);z-index:-1}
+#lectio-fcf-widget .lf-track li{font-size:.88rem;line-height:1.23;letter-spacing:0}
+#lectio-fcf-widget .lf-track span{font-style:normal;font-size:.9rem;display:grid;place-items:center;margin:0 auto .28rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--lf-edge);color:var(--lf-accent);background:var(--lf-paper)}
+#lectio-fcf-widget [aria-current=step]{font-weight:bold;color:var(--lf-accent)}
+#lectio-fcf-widget [aria-current=step] span{background:var(--lf-button);color:#fffbef;outline:1px solid var(--lf-edge);outline-offset:2px;border-color:var(--lf-paper)}
+#lectio-fcf-widget .lf-page{margin:1.3rem auto .9rem;max-width:32rem}
+#lectio-fcf-widget .lf-stage{font-style:italic;font-size:1.14rem;color:var(--lf-accent);margin-bottom:.32rem;display:flex;align-items:center;justify-content:center;gap:.65rem}
+#lectio-fcf-widget .lf-stage:before,#lectio-fcf-widget .lf-stage:after{content:"";height:1px;background:var(--lf-edge);flex:1 1 0;max-width:2.4rem}
+#lectio-fcf-widget h3{font-size:clamp(1.23rem,5.2vw,1.6rem);line-height:1.21;text-wrap:balance;color:var(--lf-ink);outline:none}
+#lectio-fcf-widget .lf-page p:not(.lf-stage){margin:.68rem auto;line-height:1.44;text-wrap:pretty}
+#lectio-fcf-widget :is(input[type=text],textarea){display:block;width:100%;min-height:46px;border-radius:.32rem;font-size:max(16px,1rem);line-height:1.4;resize:vertical;background:var(--lf-paper);padding:.7rem .8rem;border:1px solid var(--lf-edge);text-align:left}
+#lectio-fcf-widget .lf-label{display:block;font-size:.94rem;line-height:1.35;font-style:italic;color:var(--lf-accent);margin:1rem 0 .38rem}
+#lectio-fcf-widget small{display:block;text-align:left;line-height:1.37;font-size:.87rem}
+#lectio-fcf-widget small:empty{display:none}
+#lectio-fcf-widget #lf-anchor{font-style:italic;color:var(--lf-accent)}
+#lectio-fcf-widget .lf-page p.lf-invitation{border-block:1px solid var(--lf-edge);color:var(--lf-accent);padding:.82rem 0;margin:1rem auto;text-wrap:balance}
+#lectio-fcf-widget .lf-move{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:.9rem auto .28rem;max-width:32rem}
+#lectio-fcf-widget .lf-next{margin-left:auto;min-width:min(55%,11rem)}
+#lectio-fcf-widget .lf-back{padding-left:0}
+#lectio-fcf-widget .lf-back svg{transform:rotate(180deg)}
+#lectio-fcf-widget .lf-controls,#lectio-fcf-widget .lf-presets{display:flex;gap:.48rem;justify-content:center;flex-wrap:wrap}
+#lectio-fcf-widget .lf-presets{margin-top:.45rem}
+#lectio-fcf-widget .lf-presets button{min-width:3.45rem;border:1px solid var(--lf-edge);border-radius:2rem}
+#lectio-fcf-widget .lf-presets [aria-pressed=true]{background:var(--lf-button);color:#fffbee;border-color:var(--lf-button)}
+#lectio-fcf-widget #lf-time{font-size:clamp(3rem,13vw,4.6rem);font-variant-numeric:tabular-nums;line-height:1.2;color:var(--lf-accent);margin:.7rem auto;letter-spacing:.03em}
+#lectio-fcf-widget .lf-controls button{min-width:6.2rem}
+#lectio-fcf-widget .lf-move:has(.lf-next.lf-done){border-top:1px solid var(--lf-edge);padding-top:.9rem}
+#lectio-fcf-widget .lf-border,#lectio-fcf-widget .lf-solid{border-radius:.34rem;padding:.65rem .9rem}
+#lectio-fcf-widget .lf-border{border:1px solid var(--lf-edge)}
+#lectio-fcf-widget .lf-solid{background:var(--lf-button);color:#fffbee}
+#lectio-fcf-widget #lf-bell{margin-top:.65rem;text-align:center;font-style:italic}
+@media(max-width:355px){
+  #lectio-fcf-widget .lf-track li{font-size:.77rem}
+  #lectio-fcf-widget .lf-move button{padding-inline:.34rem}
+}
