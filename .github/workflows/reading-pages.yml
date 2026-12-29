@@ -1,0 +1,49 @@
+name: Canadian readings and Emmaus Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5,10,16,22 * * *'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: emmaus-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.EMMAUS_CANADIAN_READINGS == 'true' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/configure-pages@v5
+
+      - name: Prepare public files
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp -r index.html manifest.webmanifest style.css app.js canada.js lectio.js lectio.css sw.js icons _site/
+
+      - name: Fetch and verify Canadian readings
+        shell: pwsh
+        run: ./tools/CanadianReadings.ps1 -OutputDirectory ./_site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
+        id: deploy
